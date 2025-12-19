@@ -1,0 +1,41 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Registro De Usuario</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <form [formGroup]="registerForm" (ngSubmit)="registrar()">
+
+    <ion-item>
+      <ion-label position="stacked">Correo Del Usuario</ion-label>
+      <ion-input type="email" formControlName="email"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Contraseña</ion-label>
+      <ion-input type="password" formControlName="password"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Confirmar Contraseña</ion-label>
+      <ion-input type="password" formControlName="confirmarPassword"></ion-input>
+    </ion-item>
+
+   <ion-text color="danger"
+  *ngIf="registerForm.hasError('noCoinciden') && registerForm.touched">
+  <p>Las contraseñas no coinciden</p>
+</ion-text>
+
+
+    <ion-button
+      expand="block"
+      type="submit"
+      [disabled]="registerForm.invalid">
+      REGISTRAR USUARIO
+    </ion-button>
+
+  </form>
+
+</ion-content>
